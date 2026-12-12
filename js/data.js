@@ -1,8 +1,9 @@
 // 作物ごとの基準値。根拠は research/kijunchi.md
-// EC の単位は mS/cm（土1：水5の抽出）。出典側の測定方法は未確認。畑の土の基準を参考にした目安
+// EC の単位は mS/cm（土1：水5の抽出）。出典側も土1：水5 と確認できた基準だけを使う。確認できない作物は ec: null
 // ec: null は「基準未確認」（判定しない）
 // advice の source: null は、判定をそのまま言い換えただけの文、または確認中であることを示す文
 const SRC_TOKYO = '東京都 土壌診断基準 p.14';
+const SRC_TOCHIGI_EC = '栃木県農作物施肥基準（2017）p.170 表8-1-12';
 const SRC_KEN = '農林水産省サイト掲載の県の土づくり資料（県名未確認）p.106';
 
 // 作物に advice がないときの共通文（ブドウ・イチゴ）。施用量は書かない
@@ -16,6 +17,7 @@ const ADVICE = {
     low: { text: '肥料分は少なめです。基準どおりの施肥でよい範囲です。', source: SRC_TOKYO },
     ok: { text: '肥料分は適正の範囲です。', source: null },
     high: { text: '肥料分が多めです。肥料を減らす方向です。1.5 mS/cm 以上は肥やけの原因になります。', source: SRC_TOKYO },
+    unknown: { text: 'この作物の EC の基準は、測り方（土1：水5）が同じかまだ確認できていないため、判定していません。', source: null },
   },
 };
 
@@ -39,12 +41,20 @@ const CROPS = {
   grape: {
     name: 'ブドウ',
     ph: { min: 6.5, max: 7.0, source: '東京都 土壌診断基準' },
-    ec: { min: 0.1, max: 0.5, source: '東京都 土壌診断基準' },
+    // EC 0.1〜0.5（東京都 土壌診断基準）は測定方法が未確認のため使わない
+    ec: null,
   },
   strawberry: {
     name: 'イチゴ',
     ph: { min: 5.5, max: 6.5, source: '栃木農総研報 No.90（県施肥基準2017の引用）' },
-    ec: { min: 0.2, max: 0.5, source: '栃木農総研報 No.90（県施肥基準2017の引用）' },
+    // 原典は土の種類で分かれる（黒ボク土 0.3〜0.5、灰色・褐色低地土 0.2〜0.4。乾土1：水5、施設栽培の生育中の値）。2つを合わせた範囲を使う
+    ec: { min: 0.2, max: 0.5, source: `${SRC_TOCHIGI_EC}。乾土1：水5。施設栽培の生育中の値で、黒ボク土 0.3〜0.5 と低地土 0.2〜0.4 を合わせた目安` },
+    // EC が高いときの共通文の「1.5 mS/cm」は測り方が未確認（東京都）なので、イチゴは栃木の限界値で書く
+    advice: {
+      ec: {
+        high: { text: '肥料分が多めです。肥料を減らす方向です。0.8 mS/cm（黒ボク土では 1.0 mS/cm）以上は、除塩を考える目安です。', source: SRC_TOCHIGI_EC },
+      },
+    },
   },
 };
 if (typeof module !== 'undefined') module.exports = { CROPS, ADVICE };

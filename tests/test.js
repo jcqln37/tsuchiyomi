@@ -8,22 +8,22 @@ const cases = [
   ['blueberry', 4.0, 0.2, 'low', 'unknown'],
   ['blueberry', 4.5, 0.2, 'ok', 'unknown'],
   ['blueberry', 5.5, 0.2, 'high', 'unknown'],
-  ['grape', 6.0, 0.05, 'low', 'low'],
-  ['grape', 6.8, 0.3, 'ok', 'ok'],
-  ['grape', 7.3, 0.8, 'high', 'high'],
+  ['grape', 6.0, 0.05, 'low', 'unknown'],
+  ['grape', 6.8, 0.3, 'ok', 'unknown'],
+  ['grape', 7.3, 0.8, 'high', 'unknown'],
   ['strawberry', 5.0, 0.1, 'low', 'low'],
   ['strawberry', 6.0, 0.3, 'ok', 'ok'],
   ['strawberry', 7.0, 0.8, 'high', 'high'],
   ['strawberry', 5.5, 0.5, 'ok', 'ok'],
-  // 境界値: 適正域の両端は適正、すぐ外は低い・高い
+  // 境界値: 適正域の両端は適正、すぐ外は低い・高い（EC はイチゴだけ判定）
   ['blueberry', 4.3, 0.2, 'ok', 'unknown'],
   ['blueberry', 4.8, 0.2, 'ok', 'unknown'],
   ['blueberry', 4.29, 0.2, 'low', 'unknown'],
   ['blueberry', 4.81, 0.2, 'high', 'unknown'],
-  ['grape', 6.5, 0.1, 'ok', 'ok'],
-  ['grape', 7.0, 0.5, 'ok', 'ok'],
-  ['grape', 6.49, 0.09, 'low', 'low'],
-  ['grape', 7.01, 0.51, 'high', 'high'],
+  ['grape', 6.5, 0.1, 'ok', 'unknown'],
+  ['grape', 7.0, 0.5, 'ok', 'unknown'],
+  ['grape', 6.49, 0.09, 'low', 'unknown'],
+  ['grape', 7.01, 0.51, 'high', 'unknown'],
   ['strawberry', 6.5, 0.2, 'ok', 'ok'],
   ['strawberry', 5.49, 0.19, 'low', 'low'],
   ['strawberry', 6.51, 0.51, 'high', 'high'],
@@ -55,4 +55,6 @@ for (const v of ['low', 'ok', 'high']) {
   assert.ok(!/苦土石灰|石灰資材で/.test(a.text), `ブルーベリー pH ${v} で石灰をすすめている`);
 }
 assert.ok(/石灰は使わない/.test(CROPS.blueberry.advice.ph.low.text), 'ブルーベリー pH 低いで石灰を止めていない');
+// イチゴの EC が高いときは、測り方が未確認の「1.5 mS/cm」を出さない
+assert.ok(!/1\.5/.test(adviceFor(CROPS.strawberry, 'ec', 'high', ADVICE).text), 'イチゴ EC 高いで 1.5 を出している');
 console.log('OK');
