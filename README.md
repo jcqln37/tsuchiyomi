@@ -27,12 +27,3 @@
 
 対応の方向の文は、東京都 土壌診断基準（p.14）と、農林水産省サイトに掲載された県の土づくり資料（p.106）をもとにしています。
 
-## 手元で動かす
-
-```
-python -m http.server
-```
-
-のあと http://localhost:8000/ を開きます。
-
-テスト: `node tests/test.js`（Node.js が必要。詳しくは [tests/README.md](tests/README.md)）
