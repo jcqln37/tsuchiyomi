@@ -1,110 +1,200 @@
-/* 見た目: 生成りの地に墨の文字、苔色を差し色にした落ち着いた配色 */
+/* 見た目: pH 試験紙と比色表。白い紙に墨の文字、目盛りの色は指示薬の発色に寄せる */
 :root {
-  --bg: #f4efe4;      /* 生成り */
-  --paper: #fbf8f1;
-  --ink: #2b2a27;     /* 墨 */
-  --sub: #6b665c;
-  --line: #d8d0bf;
-  --moss: #556b2f;    /* 苔色（適正） */
-  --ai: #2e4a62;      /* 藍（低い） */
-  --kaki: #9a4f1d;    /* 柿渋（高い） */
-  --enji: #8b2e2e;    /* 臙脂（入力エラー） */
+  --paper: #fafaf7;   /* 試験紙の白 */
+  --ink: #1f2421;     /* 墨 */
+  --sub: #5c615b;     /* 補足の文字 */
+  --rule: #c9ccc4;    /* 罫・枠 */
+  --acid: #d9822b;    /* 酸性の発色 */
+  --neutral: #9db53a; /* 中性の発色 */
+  --alkali: #3c6e9f;  /* アルカリ性の発色 */
+  --band: #2f5d3a;    /* 適正域の帯 */
+  --error: #a3332b;   /* 入力エラー */
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
-  line-height: 1.7;
+  /* BIZ UDPゴシックは Windows 10 以降に入っている。ないときは端末のゴシック体 */
+  font-family: "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
 main {
-  max-width: 32rem;
+  max-width: 34rem;
   margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
+  padding: 2rem 1.25rem 4rem;
 }
 
+/* 見出しの下に pH の発色の帯を1本だけ引く */
 h1 {
-  font-size: 1.6rem;
-  letter-spacing: 0.1em;
-  margin: 0 0 0.25rem;
-  border-bottom: 2px solid var(--ink);
+  font-size: 1.75rem;
+  line-height: 1.3;
+  margin: 0;
+  padding-bottom: 0.6rem;
+  background: linear-gradient(90deg, var(--acid), var(--neutral) 55%, var(--alkali)) left bottom / 100% 6px no-repeat;
 }
 
-h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin: 0 0 0.25rem;
+}
 
-.lead { margin-top: 0.5rem; }
+.lead { margin: 0.75rem 0 0; }
 
 .note {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
   color: var(--sub);
   margin: 0.25rem 0 0;
 }
 
-form, #result:not(:empty) {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 1rem;
-  margin-top: 1rem;
+/* 入力 */
+form {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
 }
+.field { display: flex; flex-direction: column; }
+.field-wide, form .note, form button { grid-column: 1 / -1; }
 
 label {
-  display: block;
   font-weight: bold;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
-label:first-child { margin-top: 0; }
+.field-wide label { margin-top: 0; }
 
 select, input, button {
   font: inherit;
-  width: 100%;
-  min-height: 44px;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
+  min-height: 48px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
   background: #fff;
   color: var(--ink);
+  width: 100%;
+}
+input {
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+input::placeholder { font-size: 1rem; color: #8a8f88; }
+
+select:focus-visible, input:focus-visible, button:focus-visible {
+  outline: 3px solid var(--alkali);
+  outline-offset: 2px;
 }
 
 button {
-  margin-top: 1rem;
-  background: var(--moss);
-  border-color: var(--moss);
-  color: #fff;
-  letter-spacing: 0.2em;
-  cursor: pointer;
-}
-button:hover { filter: brightness(1.1); }
-
-.row { padding: 0.6rem 0; border-top: 1px solid var(--line); }
-.row p:first-child {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0;
-}
-.item { font-weight: bold; }
-
-.advice { margin: 0.4rem 0 0; }
-.advice .note { display: block; }
-
-.verdict {
-  padding: 0.1rem 0.8rem;
-  border-radius: 999px;
+  margin-top: 1.5rem;
+  background: var(--band);
+  border-color: var(--band);
   color: #fff;
   font-weight: bold;
+  cursor: pointer;
 }
-.verdict.low { background: var(--ai); }
-.verdict.ok { background: var(--moss); }
-.verdict.high { background: var(--kaki); }
-.verdict.unknown { background: var(--paper); color: var(--sub); border: 1px dashed var(--sub); }
+button:hover { background: #24492d; }
+
+/* 結果 */
+#result:not(:empty) {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+
+.row { padding: 1.25rem 0; }
+.row + .row { border-top: 1px solid var(--rule); }
+
+.row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+}
+.reading { font-size: 1rem; font-weight: bold; }
+.reading .value {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  margin-left: 0.4rem;
+}
+.reading .unit { font-size: 0.875rem; font-weight: normal; margin-left: 0.2rem; }
+
+.verdict { font-size: 1.125rem; font-weight: bold; }
+.verdict.ok { color: var(--band); }
+.verdict.low, .verdict.high { color: var(--ink); }
+.verdict.unknown { color: var(--sub); font-weight: normal; font-size: 1rem; }
+
+/* 比色表の目盛り */
+.scale { margin: 0.75rem 0 0.25rem; }
+.track {
+  position: relative;
+  height: 22px;
+  border: 1px solid var(--rule);
+}
+.track.ph { background: linear-gradient(90deg, var(--acid), var(--neutral) 62%, var(--alkali)); }
+.track.ec { background: linear-gradient(90deg, #f0f1ec, #8b9188); }
+
+.band {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  border: 3px solid var(--band);
+  background: rgb(255 255 255 / 0.35);
+}
+
+.needle {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ink);
+  transition: left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.needle.out::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  border: 5.5px solid transparent;
+  border-top-color: var(--ink);
+}
+
+.ticks {
+  position: relative;
+  height: 1.5rem;
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.ticks span { position: absolute; transform: translateX(-50%); }
+.ticks span:first-child { transform: none; }
+.ticks span:last-child { transform: translateX(-100%); }
+
+.range { margin: 0.25rem 0 0; font-size: 0.9375rem; }
+.range strong { font-variant-numeric: tabular-nums; }
+
+.advice { margin: 0.75rem 0 0; }
+.advice .note { display: block; }
 
 .errors {
   margin: 0;
-  padding-left: 1.2rem;
-  color: var(--enji);
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid var(--error);
+  list-style: none;
+  color: var(--error);
+  font-weight: bold;
+}
+
+main > .note { margin-top: 2.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .needle { transition: none; }
 }

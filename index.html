@@ -12,14 +12,20 @@
   <p class="lead">土の pH と EC から、作物に合っているかを判定します。</p>
 
   <form id="form" novalidate>
-    <label for="crop">作物</label>
-    <select id="crop"></select>
+    <div class="field field-wide">
+      <label for="crop">作物</label>
+      <select id="crop"></select>
+    </div>
 
-    <label for="ph">pH</label>
-    <input id="ph" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 6.5">
+    <div class="field">
+      <label for="ph">pH</label>
+      <input id="ph" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 6.5">
+    </div>
 
-    <label for="ec">EC（mS/cm）</label>
-    <input id="ec" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 0.3" aria-describedby="ec-note">
+    <div class="field">
+      <label for="ec">EC（mS/cm）</label>
+      <input id="ec" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 0.3" aria-describedby="ec-note">
+    </div>
     <p id="ec-note" class="note">土1：水5 で抽出して測った値を入力してください。</p>
 
     <button type="submit">判定する</button>
