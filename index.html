@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>土づくり電卓</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <h1>土づくり電卓</h1>
+  <p class="lead">土の pH と EC から、作物に合っているかを判定します。</p>
+
+  <form id="form" novalidate>
+    <label for="crop">作物</label>
+    <select id="crop"></select>
+
+    <label for="ph">pH</label>
+    <input id="ph" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 6.5">
+
+    <label for="ec">EC（mS/cm）</label>
+    <input id="ec" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 0.3" aria-describedby="ec-note">
+    <p id="ec-note" class="note">土1：水5 で抽出して測った値を入力してください。</p>
+
+    <button type="submit">判定する</button>
+  </form>
+
+  <section id="result" aria-live="polite"></section>
+
+  <p class="note">結果は畑の土の基準を参考にした目安です。鉢やプランターの培養土にそのまま当てはまるかは確認できていません。</p>
+</main>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
